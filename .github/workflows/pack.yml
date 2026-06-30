@@ -1,0 +1,34 @@
+name: Manual Build and Release
+
+on:
+  workflow_dispatch: # 允许你在 GitHub 页面上点击“Run workflow”按钮
+    inputs:
+      version:
+        description: '请输入版本号 (例如 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Update module.prop
+        run: |
+          sed -i "s/^version=.*/version=${{ github.event.inputs.version }}/" module.prop
+          sed -i "s/^versionCode=.*/versionCode=$(date +%y%m%d)/" module.prop
+
+      - name: Create Zip Package
+        run: |
+          # 这里会自动包含你之前手动上传到仓库的 bin 文件夹
+          zip -r module.zip . -x "*.git*" -x ".github/*"
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.event.inputs.version }}
+          files: module.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
