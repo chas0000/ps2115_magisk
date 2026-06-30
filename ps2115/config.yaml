@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  username: admin
+  password: admin123
+  jwt_secret: ps2115-secret-key-change-me
+# CloudSaver 搜索引擎：直接爬取 Telegram 公开频道
+# 用于"搜索资源"tab，结果作用于订阅管理和订阅系统
+cloudsaver:
+  channels:
+    - id: "gimy115"
+      alias: "剧迷115影视热更"
+    - id: "gimy100"
+      alias: "剧迷115影视完结"
+    - id: "ysxb48"
+      alias: "115网盘资源发布"
+    - id: "QukanMovie"
+      alias: "115影视资源分享频道"
+    - id: "yingshiziyuanpindao"
+      alias: "影视资源频道"   
+
+# Pansou 聚合搜索 API：独立搜索引擎
+# 用于"Pansou"tab，不作用到订阅管理和订阅系统
+pansou:
+  url: "https://so.252035.xyz/"
+  
+webdav:
+  enabled: true
+  port: 15222
+  username: admin
+  password: admin123
+  mount_dir: "0"              # 0=根目录，或指定某个 CID
+  redirect_base_url: ""       # 空=自动拼接 http://localhost:8080
+  cache_ttl: 300              # 目录缓存 5 分钟
