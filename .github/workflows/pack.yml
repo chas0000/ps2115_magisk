@@ -22,13 +22,19 @@ jobs:
 
       - name: Create Zip Package
         run: |
-          # 这里会自动包含你之前手动上传到仓库的 bin 文件夹
-          zip -r module.zip . -x "*.git*" -x ".github/*"
+          # 定义版本号变量 (如果你是用 tag 触发，则使用 ${GITHUB_REF_NAME#v}，如果是手动输入则直接用 inputs.version)
+          # 这里以手动触发为例：
+          VERSION=${{ github.event.inputs.version }}
+          
+          # 打包为 ps2115-版本号.zip
+          zip -r "ps2115-${VERSION}.zip" . -x "*.git*" -x ".github/*"
+          # 将文件名保存到环境变量，方便下一步引用
+          echo "ZIP_FILE=ps2115-${VERSION}.zip" >> $GITHUB_ENV
 
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.event.inputs.version }}
-          files: module.zip
+          files: ${{ env.ZIP_FILE }} # 使用刚才定义的变量
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
