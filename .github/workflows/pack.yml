@@ -35,6 +35,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.event.inputs.version }}
-          files: ${{ env.ZIP_FILE }} # 使用刚才定义的变量
+          files: ${{ env.ZIP_FILE }}
+          # 确保以下参数设置为 false 或不填，避免触发默认的源码归档行为
+          generate_release_notes: false 
+          # 明确告诉 GitHub 不要添加源码包，虽然此 Action 默认不添加，但显式声明更稳妥
+          draft: false
+          prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
